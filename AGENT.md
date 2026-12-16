@@ -62,6 +62,7 @@ Before consulting a specific playbook, identify which real team role this task m
 | Full CI pipeline: matrix, image build, scan, single gate, Dependabot | DevOps Engineer | github-actions-secure-ci-pipeline.md |
 | Deploy from GitHub Actions to AWS/EKS with OIDC, no stored keys | DevOps Engineer | github-actions-oidc-deploy-to-eks.md |
 | Two CI tools (Jenkins + GitHub Actions) sharing one digest and one deploy path; temporary credentials and their cleanup | DevOps Engineer | jenkins-and-github-actions-one-digest-pipeline.md |
+| CI security gates: secret scan, CodeQL, config scan, SBOM, signing, immutable tags, SHA pinning, CODEOWNERS, scheduled scan | DevOps Engineer | ci-security-gates-and-supply-chain.md |
 | Ongoing monitoring, alerting setup | SRE | setup-server-monitoring.md |
 | A one-time, cost-bearing cloud demo | SRE / DevOps | bounded-demo-provisioning.md |
 | Client bill, cost review, spend anomaly | FinOps | cloud-cost-optimization.md |
