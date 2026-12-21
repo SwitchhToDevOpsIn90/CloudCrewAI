@@ -67,6 +67,7 @@ Before consulting a specific playbook, identify which real team role this task m
 | A one-time, cost-bearing cloud demo | SRE / DevOps | bounded-demo-provisioning.md |
 | Client bill, cost review, spend anomaly | FinOps | cloud-cost-optimization.md |
 | Verifying real vs. estimated cloud spend | FinOps | free-tier-verification.md |
+| Finding idle or forgotten cloud resources with a read-only script (boto3), a least-privilege audit role | FinOps / DevOps Engineer | read-only-cloud-waste-audit.md |
 | README, runbooks, architecture write-ups | Technical Writer | documentation-standards.md |
 | A natural-language-to-database interface | AI/Data Engineer | ai-sql-chatbot.md |
 
