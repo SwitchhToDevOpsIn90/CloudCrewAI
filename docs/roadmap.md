@@ -57,6 +57,7 @@ Each playbook is written only after the matching session is done with real outpu
 | 46 | Pipeline security and secrets | CI security gates and supply chain done |
 | 47 | Python for DevOps, Boto3 | Read-only cloud waste audit done |
 | 45-49 | Python automation, DeployBot project | Pipeline verification and rollback in CI/CD |
+| 49 | DeployBot complete (live EKS, rollback, auto-undo, keyless Jenkins) | Folded into playbook 36 |
 | 50-52 | ArgoCD and GitOps for Kubernetes | Kubernetes GitOps with ArgoCD |
 | 53-55 | RDS and databases, microservices | Database operations: backups, restores, migrations |
 | 56-58 | Autoscaling, RBAC, load balancer and DNS | Workload reliability, Kubernetes RBAC and NetworkPolicy, ingress and DNS |
