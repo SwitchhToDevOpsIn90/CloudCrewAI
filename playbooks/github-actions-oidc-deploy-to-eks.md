@@ -1,6 +1,6 @@
 # Playbook: Deploying from GitHub Actions to EKS with No Stored AWS Keys
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13 · docs checked: 2026-12-23 (OIDC trust-policy and permission parts only, from GitHub documentation excerpts; the AWS-side, EKS access-entry and kubectl steps were not checked)
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13 · docs checked: 2026-12-23 (OIDC trust-policy and permission parts, plus the rolling-update defaults, from GitHub and Kubernetes documentation excerpts; the AWS-side, EKS access-entry and kubectl steps were not checked)
 
 ## WHY
 
@@ -30,7 +30,7 @@ The pipeline from github-actions-secure-ci-pipeline.md, with one required gate j
 
 7. Push the exact image that passed smoke and scan: load the tar that CI built, tag it with the commit SHA, push, and read back the digest. Never rebuild at deploy time.
 
-8. Deploy by digest: substitute the digest reference into the manifest, `kubectl apply`, then `kubectl rollout status` with a timeout. Use a rolling update with `maxUnavailable: 0`, a readiness probe, resource requests and limits, a non-root user, `allowPrivilegeEscalation: false` and dropped capabilities.
+8. Deploy by digest: substitute the digest reference into the manifest, `kubectl apply`, then `kubectl rollout status` with a timeout. Use a rolling update with `maxUnavailable: 0` (the default `maxSurge` of 25% rounds up to at least one extra pod, so the update can still proceed), a readiness probe, resource requests and limits, a non-root user, `allowPrivilegeEscalation: false` and dropped capabilities.
 
 9. Smoke-test inside the cluster and print the running image reference to show that it is the digest.
 
