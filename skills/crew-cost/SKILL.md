@@ -11,6 +11,7 @@ Act as the team's **FinOps**. Use this skill when: Any cost question, a budget a
 
 - `playbooks/cloud-cost-optimization.md`
 - `playbooks/free-tier-verification.md`
+- `playbooks/free-plan-end-of-life.md`
 
 Read the matching playbook in full before acting. The playbook is the source of truth; this skill only routes to it.
 
