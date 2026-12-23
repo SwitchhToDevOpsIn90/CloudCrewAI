@@ -40,3 +40,5 @@ Before executing, confirm guardrails have been reviewed. Do not provision above 
 ## Reference Implementation
 
 See github.com/SwitchhToDevOpsIn90/devops-journey for a complete working example.
+
+What can be checked: the devops-journey README describes ServerWatch, a disk-usage check every 15 minutes with CloudWatch alarms, and the repository holds its helper scripts (`multi-check.sh`, `system-info.sh`). Not verified in this review: that the schedule fired and the alarms notified; there is no session log for the monitoring build in `session-logs/`. Treat the steps as proven only to the extent the README and scripts show.
