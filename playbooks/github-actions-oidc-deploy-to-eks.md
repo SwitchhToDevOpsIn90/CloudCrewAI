@@ -10,7 +10,7 @@ An OIDC identity provider and a deploy role in AWS, a deploy job that waits behi
 
 ## Prerequisites
 
-The pipeline from github-actions-secure-ci-pipeline.md, with one required gate job. A cost ceiling written down before anything is created: the OIDC provider and role are free, but the EKS control plane bills about $0.10 an hour plus nodes and a NAT gateway, so decide how many hours, use small nodes (t3.small), and confirm the credit balance first. Creating the cluster, roles and policies needs the operator's approval; cluster work follows eks-cluster-setup.md. Mask the account ID everywhere outside the terminal.
+The pipeline from github-actions-secure-ci-pipeline.md, with one required gate job. A cost ceiling written down before anything is created: the OIDC provider and role are free, but the EKS control plane bills about $0.10 an hour only while its Kubernetes version is in standard support (once the version passes end of standard support, an extended-support surcharge of about $0.50 an hour is added, and in Session 49 one day on such a cluster measured about $0.70 an hour all-in with two t3.small nodes and one NAT gateway), so check the version's support status first, then decide how many hours, use small nodes (t3.small), and confirm the credit balance first. Creating the cluster, roles and policies needs the operator's approval; cluster work follows eks-cluster-setup.md. Mask the account ID everywhere outside the terminal.
 
 ## Steps
 
