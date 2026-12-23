@@ -1,6 +1,6 @@
 # Playbook: Free Tier and Cost Verification
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (plan lifecycle only, from AWS Free Tier FAQ, terms and Billing documentation excerpts; the CLI commands and console wording in steps 1 to 3 were not re-checked)
 
 ## WHY
 
@@ -22,7 +22,7 @@ AWS CLI configured with budgets:ViewBudget, ce:GetCostAndUsage, and ec2:Describe
 
 3. If the two numbers disagree, check the actual Billing and Cost Management home page in the AWS Console directly. Look specifically for language like "Your free plan account does not get charged" or "Credits cover your free plan costs" — this is the definitive statement of whether real charges are happening.
 
-4. If on a free credits plan, find and record the exact remaining credit balance and remaining days until expiration, both shown on the same Billing home page.
+4. If on a free credits plan, find and record the exact remaining credit balance and remaining days until expiration, both shown on the same Billing home page. Also record the plan end date and what happens at it. On the current Free plan, AWS ends the plan six months after the account is opened or when the credits run out, whichever comes first, and then closes the account; the plan cannot be extended, and the account can be recovered by upgrading to a Paid plan within about 90 days, after which AWS erases the account and its content. Accounts opened before 15 July 2025 may still be on the older Free Tier model, so confirm in the Billing console which one applies.
 
 5. Document all three numbers (Budget ActualSpend, Cost Explorer per-service total, Billing home page real-charge status) together, so the discrepancy itself is understood and not mistaken for a bug or a new problem each time it is checked.
 

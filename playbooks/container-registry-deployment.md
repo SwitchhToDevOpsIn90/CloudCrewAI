@@ -1,6 +1,6 @@
 # Playbook: Container Registry Setup and Cross-Machine Deployment
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (ECR free allowance, price example and same-Region transfer, from AWS pricing excerpts; the 12-hour token expiry, lifecycle-policy and IAM steps were not re-checked)
 
 ## WHY
 
@@ -16,7 +16,7 @@ An image already built and tested locally, per the Docker containerization playb
 
 ## Steps
 
-1. Before provisioning anything, check current ECR pricing and confirm the expected usage fits within Free Tier or an acceptable cost threshold. Private ECR storage includes a free allowance for the first 12 months; same-region transfer to an EC2 instance is free; costs appear only beyond the storage allowance or for cross-region and internet-bound transfer.
+1. Before provisioning anything, check current ECR pricing and confirm the expected usage fits within Free Tier or an acceptable cost threshold. Private ECR storage is billed per GB-month (an AWS pricing example uses $0.10 per GB), with a small free allowance (500 MB a month for one year on the older Free Tier model; accounts opened after 15 July 2025 get credits instead of a 12-month allowance, so check which applies); same-region transfer to an EC2 instance is free; costs appear only beyond the storage allowance or for cross-region and internet-bound transfer.
 
 2. Watch for account-level upgrade traps specifically. Some AWS features (IAM Identity Center is a known example) will force the entire account off a Free Tier or credits-based plan the moment they are enabled, regardless of whether the feature itself is free. Always check for this category of trap before enabling anything new, not just the specific feature's own price.
 
