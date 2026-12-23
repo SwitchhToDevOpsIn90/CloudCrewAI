@@ -1,6 +1,6 @@
 # Playbook: Setting Up Jenkins Safely (Controller, Agents, Credentials, Access)
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: Jenkins 2.580.2 · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Jenkins 2.580.2 (an example tag, not the current LTS) · docs checked: 2026-12-23 (Java requirement only, from search-result excerpts)
 
 ## WHY
 
@@ -20,7 +20,7 @@ Docker on the host (a Mac, a laptop or a VM). A cost ceiling of $0 for a local s
 
 2. Publish the UI on the loopback address only (`-p 127.0.0.1:8080:8080`), so other devices on the network cannot reach it. This is the local equivalent of keeping port 8080 closed on a cloud server. Never publish it on all interfaces without approval.
 
-3. Pin versions. Use an exact tag (for example `jenkins/jenkins:2.580.2-lts-jdk21`) and record the image digest, not a floating tag like `lts-jdk21`. Pin the agent image too; a floating `latest-jdk21` agent tag is the same risk. Check plugin updates deliberately instead of letting them drift (4 of 92 plugins had updates within a day).
+3. Pin versions. Use an exact tag (for example `jenkins/jenkins:2.580.2-lts-jdk21`) and record the image digest, not a floating tag like `lts-jdk21`. Pin the agent image too; a floating `latest-jdk21` agent tag is the same risk. Check plugin updates deliberately instead of letting them drift (4 of 92 plugins had updates within a day). The tag `2.580.2` is the LTS release used in Session 39 and will go out of date, so look up the current LTS at jenkins.io/changelog-stable before pinning. Jenkins LTS dropped Java 17 from 2.555.1 (April 2026), so use a `jdk21` or `jdk25` image; the 2.580.2 changelog lists Java 21 and 25 as tested (both read as search-result excerpts on 23 December 2026).
 
 4. Unlock with the one-time initial admin password read from inside the container, never pasted into files or chat. Create a named admin user, not a shared default.
 

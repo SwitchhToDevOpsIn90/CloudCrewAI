@@ -1,6 +1,6 @@
 # Playbook: Docker Containerization
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: Docker 20.10 · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Docker 20.10 (the release where rootless mode became stable, not an assumed version; Docker Engine is on 29.x) · docs checked: 2026-12-23 (version statement only, from release-note excerpts; hardening steps were not re-checked)
 
 ## WHY
 
