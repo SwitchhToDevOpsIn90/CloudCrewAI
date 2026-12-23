@@ -1,6 +1,6 @@
 # Playbook: Kubernetes Core Objects, Self-Healing, and Networking
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (NodePort default range only, from documentation excerpts; the Pod, Deployment, Secret, Ingress and Minikube steps were not re-checked)
 
 ## WHY
 
@@ -38,7 +38,7 @@ This finding was demonstrated using a local Minikube cluster's default access co
 
 A ClusterIP Service (the default, used above) is only reachable from inside the cluster — this is why testing it requires kubectl port-forward, a debugging tool rather than a real external access method. Real external access requires a different Service type or an Ingress resource.
 
-7. For simple external access, change the Service type to NodePort, which opens the same port on every cluster node, reachable externally via that node's IP and the assigned port. Be aware this behaves differently depending on the cluster environment: on a real cloud-managed cluster or native Linux, the node IP is directly reachable. On a local Minikube cluster using the Docker driver on macOS specifically, the cluster runs inside a Docker container that macOS's networking stack cannot route to directly — a direct NodePort connection attempt will genuinely time out, not due to misconfiguration but a real platform limitation, and minikube service --url (a local tunnel) is required as a workaround in that specific environment only.
+7. For simple external access, change the Service type to NodePort, which opens the same port on every cluster node (from the default range 30000 to 32767), reachable externally via that node's IP and the assigned port. Be aware this behaves differently depending on the cluster environment: on a real cloud-managed cluster or native Linux, the node IP is directly reachable. On a local Minikube cluster using the Docker driver on macOS specifically, the cluster runs inside a Docker container that macOS's networking stack cannot route to directly — a direct NodePort connection attempt will genuinely time out, not due to misconfiguration but a real platform limitation, and minikube service --url (a local tunnel) is required as a workaround in that specific environment only.
 
 8. For genuine HTTP-aware routing (host-based or path-based routing to different backends through one entry point), use an Ingress resource, which requires an Ingress Controller (such as nginx-ingress) actually running in the cluster to function — an Ingress manifest alone, without a controller, does nothing.
 

@@ -1,6 +1,6 @@
 # Playbook: Kubernetes Persistent Storage, StatefulSets, and Safe Stateful Teardown
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (StatefulSet claim retention, reclaim-policy default and the EKS 1.30 default-class change, from Kubernetes and AWS documentation excerpts; the PostgreSQL, backup and teardown steps were not checked)
 
 ## WHY
 
@@ -22,13 +22,13 @@ A local cluster (Minikube) for the concept tests, which cost nothing. For the cl
 
 3. Test the boundary on purpose. Delete the whole Deployment but keep the PVC, recreate the Deployment, and confirm the file is still there across entirely different pods. Then delete the PVC itself under reclaim policy `Delete` and confirm the PV is removed and the data is gone after recreating everything. This is the rule to internalize: workloads are disposable, the claim is what protects the data.
 
-4. Use a StatefulSet when each replica needs its own identity and its own disk. A StatefulSet with a headless Service (`clusterIP: None`) and `volumeClaimTemplates` creates one PVC per replica (`data-web-0`, `data-web-1`). Write a different file to each replica, delete `web-0`, and confirm it returns with the same name and its own file. Deleting the StatefulSet itself leaves the PVCs behind; they must be deleted explicitly.
+4. Use a StatefulSet when each replica needs its own identity and its own disk. A StatefulSet with a headless Service (`clusterIP: None`) and `volumeClaimTemplates` creates one PVC per replica (`data-web-0`, `data-web-1`). Write a different file to each replica, delete `web-0`, and confirm it returns with the same name and its own file. Deleting the StatefulSet itself leaves the PVCs behind by default; they must be deleted explicitly. A StatefulSet can be told otherwise with `persistentVolumeClaimRetentionPolicy` (`whenDeleted: Delete` removes them with the StatefulSet), so read that field in any manifest before trusting your data to survive a delete.
 
 5. Test `Retain` before relying on it. With a StorageClass whose `reclaimPolicy` is `Retain`, delete the bound PVC and run `kubectl get pv`. The PV stays with status `Released`: the volume and its contents still exist, but it is tied to the deleted claim, so a new PVC will not bind it automatically, and an administrator must recover or delete it by hand. On a cloud provider, a Released PV backed by a real disk is a real disk that is still billing. Predict the outcome before running the delete; the prediction habit catches misunderstandings.
 
 6. Move to real cloud storage only after the concepts are proven locally. Create the cluster with the EBS CSI driver add-on and OIDC enabled (the driver needs an IAM role). Verify the driver actually exists before building on it: `eksctl get addons` and `aws eks describe-addon ... --query 'addon.[status,serviceAccountRoleArn]'`.
 
-7. Define the StorageClass explicitly. Recent EKS versions (1.30+) ship no default StorageClass, so a PVC without `storageClassName` can sit Pending. Use provisioner `ebs.csi.aws.com`, `type: gp3`, and `volumeBindingMode: WaitForFirstConsumer` so the volume is created in the same availability zone as the pod that will use it. Set `storageClassName` explicitly on every claim.
+7. Define the StorageClass explicitly. From EKS 1.30, new clusters still have the `gp2` StorageClass but it is no longer marked as the default (AWS release notes), so a PVC without `storageClassName` can sit Pending. Newer versions of the EBS CSI add-on (1.31.0 and later) can deploy a recommended default class with `defaultStorageClass.enabled`; this playbook sets the class explicitly instead. Use provisioner `ebs.csi.aws.com`, `type: gp3`, and `volumeBindingMode: WaitForFirstConsumer` so the volume is created in the same availability zone as the pod that will use it. Set `storageClassName` explicitly on every claim.
 
 8. Create credentials without writing them into any file: `kubectl create secret generic pg-secret --from-literal=POSTGRES_PASSWORD="$(openssl rand -hex 16)"`, referenced from manifests via `secretKeyRef`. Scan the manifests and session log before committing (`grep -rniE "password|secret|token"` should show only references, never values, and a `[0-9]{12}` scan should show no account IDs).
 
