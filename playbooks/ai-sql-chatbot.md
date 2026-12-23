@@ -1,6 +1,6 @@
 # Playbook: AI SQL Chatbot (Natural Language to Database Queries)
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (PostgreSQL data-modifying WITH statements and the MySQL max_execution_time scope, from PostgreSQL and MySQL documentation excerpts; the PostgreSQL timeout and read-only settings, role grants and LLM provider behaviour were not checked)
 
 ## WHY
 
@@ -22,9 +22,9 @@ A database (PostgreSQL or MySQL) with a known, documented schema. API access to 
 
 3. Write a system prompt instructing the LLM to generate only SELECT statements, to never generate INSERT, UPDATE, DELETE, DROP, or ALTER under any framing, and to explain its reasoning for the query it writes.
 
-4. Build the request flow: user types a question, the question plus schema context goes to the LLM, the LLM returns a SQL query, the application validates the query is a SELECT statement before executing it (a second layer of defense beyond the read-only database user), then the query runs and results are formatted back to the user.
+4. Build the request flow: user types a question, the question plus schema context goes to the LLM, the LLM returns a SQL query, the application validates the query is a SELECT statement before executing it (a second layer of defense beyond the read-only database user). Checking only that the text starts with SELECT or WITH is not enough: PostgreSQL's documentation says INSERT, UPDATE and DELETE are allowed inside a WITH clause and run to completion whether or not the main query reads their output, so a query that begins with WITH and ends in SELECT can still delete rows. Parse the statement and reject any data-modifying part, and rely on the read-only user as the real barrier, then the query runs and results are formatted back to the user.
 
-5. Add a query timeout and a maximum row limit on every executed query, so an accidentally expensive query (a full table scan on a massive table) cannot degrade the database for other users.
+5. Add a query timeout and a maximum row limit on every executed query, so an accidentally expensive query (a full table scan on a massive table) cannot degrade the database for other users. In MySQL, max_execution_time applies only to read-only SELECT statements and is ignored for SELECTs inside stored programs or ones that call a function with side effects, so it is not a complete limit by itself.
 
 6. Log every generated query alongside the natural language question that produced it, both for debugging incorrect results and for demonstrating exactly what the system did if ever questioned.
 
