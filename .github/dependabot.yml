@@ -1,0 +1,9 @@
+# Keeps the two pinned GitHub Actions in .github/workflows up to date.
+# Each proposed update arrives as a pull request: check the new commit SHA
+# against the upstream tag before merging (see the CI security gates playbook).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
