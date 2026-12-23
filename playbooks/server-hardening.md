@@ -1,6 +1,6 @@
 # Playbook: SSH and Server Hardening
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (sshd_config option precedence and the fail2ban file order, from the OpenSSH and fail2ban manual pages; ufw, the sshd -t syntax check and socket-activated SSH on newer Ubuntu releases were not checked)
 
 ## WHY
 
@@ -18,7 +18,7 @@ An EC2 instance or equivalent Linux server with an existing SSH key pair already
 
 1. Confirm key-based SSH access is already working before touching any configuration — never harden a connection method you have not verified first.
 
-2. Check both the main sshd_config AND any drop-in override files in sshd_config.d/, since cloud images often set critical defaults there rather than in the main file. In OpenSSH, the first matching value wins, so an override file can silently control real behavior.
+2. Check both the main sshd_config AND any drop-in override files in sshd_config.d/, since cloud images often set critical defaults there rather than in the main file. In OpenSSH, the first matching value wins, so an override file can silently control real behavior. The Debian and Ubuntu manual pages say the same: for each keyword the first obtained value is used, and the files in sshd_config.d are included at the start of the configuration, so their options override the main file.
 
 3. Make hardening explicit and permanent in the main sshd_config: disable root login, limit authentication attempts, reduce the login grace period, and disable unused features like X11 forwarding.
 
@@ -28,7 +28,7 @@ An EC2 instance or equivalent Linux server with an existing SSH key pair already
 
 6. Install brute-force protection that monitors authentication logs and automatically bans IPs after a small number of failed attempts within a time window.
 
-7. Use a dedicated local override file for the brute-force tool's configuration rather than editing its default file directly, since package updates overwrite the default but never touch a local override.
+7. Use a dedicated local override file for the brute-force tool's configuration rather than editing its default file directly, since package updates overwrite the default but never touch a local override. The stock file itself warns against editing it. Fail2ban reads jail.conf, then jail.d/*.conf, then jail.local, then jail.d/*.local, so a .local file under jail.d can still override jail.local; after changing anything, read the effective settings back rather than trusting the file you edited.
 
 ## Guardrail Check
 

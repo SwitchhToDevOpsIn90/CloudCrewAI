@@ -1,6 +1,6 @@
 # Playbook: Set Up Automated Server Monitoring
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (the CloudWatch free allowance and unit prices, from AWS pricing excerpts; IAM permission names, SNS and S3 behaviour were not checked)
 
 ## WHY
 
@@ -17,7 +17,7 @@ An EC2 instance or equivalent Linux server with AWS CLI installed and configured
 
 ## Steps
 
-1. Create an IAM user with least privilege access limited to S3 PutObject, CloudWatch PutMetricData, CloudWatch PutMetricAlarm, SNS Publish, and CloudWatch Logs PutLogEvents. Never use root or an overly broad policy.
+1. Create an IAM user with least privilege access limited to S3 PutObject, CloudWatch PutMetricData, CloudWatch PutMetricAlarm, SNS Publish, and CloudWatch Logs PutLogEvents. Never use root or an overly broad policy. Where the server is an EC2 instance, an instance role avoids storing a key on the host at all (not rechecked against AWS documentation in this review).
 
 2. Create an S3 bucket dedicated to this client's logs, named clearly with the client identifier.
 
@@ -29,7 +29,7 @@ An EC2 instance or equivalent Linux server with AWS CLI installed and configured
 
 6. Schedule the script via cron to run every 15 minutes.
 
-7. Create a CloudWatch Dashboard visualizing the key metric.
+7. Create a CloudWatch Dashboard visualizing the key metric. Cost check: AWS lists an always-free CloudWatch allowance of 10 custom metrics, 10 alarms and 3 dashboards of up to 50 metrics each, with a custom metric beyond it at $0.30 a month and a standard alarm at $0.10 a month, so one metric, one alarm and one dashboard per client sit inside it. Re-count if one account carries several clients.
 
 8. Create a CloudWatch Alarm tied to the SNS topic, triggering when the threshold is exceeded.
 

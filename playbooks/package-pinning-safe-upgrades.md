@@ -1,6 +1,6 @@
 # Playbook: Package Pinning and Safe System Upgrades
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (apt-mark hold and showhold, from the apt-mark manual page; kernel reboot detection, uname -r and Session Manager were not checked)
 
 ## WHY
 
@@ -18,7 +18,7 @@ sudo or root access on the target Linux server. Awareness of which installed pac
 
 1. Identify any packages where the exact currently-installed version matters — a specific database client library, a specific language runtime, or any dependency the client has explicitly flagged as version-sensitive.
 
-2. Pin each identified package to its current version using apt-mark hold, preventing it from being touched by any future upgrade until explicitly released.
+2. Pin each identified package to its current version using apt-mark hold, preventing it from being touched by any future upgrade until explicitly released. The apt-mark manual page says a hold prevents the package from being automatically installed, upgraded or removed, so a held package can also block a removal or an upgrade of something that depends on it; apt reports such packages as kept back, and showhold tells a deliberate hold from other reasons.
 
 3. Confirm the pin took effect using apt-mark showhold before proceeding with any upgrade.
 
