@@ -36,4 +36,4 @@ Never restart the SSH service without validating configuration syntax first. Nev
 
 ## Reference Implementation
 
-See github.com/SwitchhToDevOpsIn90/devops-journey, Session 17 — sshd_config hardening, ufw firewall, and fail2ban brute-force protection, all validated live on a real EC2 instance.
+See github.com/SwitchhToDevOpsIn90/devops-journey, Session 17 — sshd_config hardening, ufw firewall, and fail2ban brute-force protection, all validated live on a real EC2 instance. Read directly: `session-logs/session17-ssh-hardening.md`, which records the settings applied, `sshd -t` before restarts, `ufw status verbose` (active, OpenSSH allowed, default deny incoming) and `fail2ban-client status sshd` (jail active, 0 banned). The log is the session's own summary; no pasted terminal output was read. Not seen: a failed login being banned (the jail showed 0 banned on a fresh install), the effective SSH values printed with `sshd -T`, or the firewall and jail surviving a reboot.
