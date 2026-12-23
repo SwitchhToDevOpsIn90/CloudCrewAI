@@ -1,5 +1,7 @@
 # Playbook: Production Incident Response
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A production system going down or degrading is genuinely different from the specific incident types this framework already covers — it is not necessarily a leaked secret (secrets incident response) and not necessarily a deployment needing rollback (release management), though it may turn out to be either. The critical first need during a real incident is fast, calm, structured diagnosis — determining what is actually happening before deciding what to do about it, since acting on an incorrect assumption during an incident often makes things worse, not better.

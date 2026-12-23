@@ -1,5 +1,7 @@
 # Playbook: Cloud Cost Optimization
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Cloud costs grow silently. Unused resources, oversized instances, and forgotten test environments accumulate charges for months before anyone notices, and clients specifically value this work because it ties technical action directly to a number on their bill. Some costs are even more dangerous than gradual creep — automatic, unannounced jumps triggered by inaction rather than a deliberate provisioning choice.

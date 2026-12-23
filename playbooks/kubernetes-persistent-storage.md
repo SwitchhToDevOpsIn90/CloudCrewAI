@@ -1,5 +1,7 @@
 # Playbook: Kubernetes Persistent Storage, StatefulSets, and Safe Stateful Teardown
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Stateful workloads are where Kubernetes mistakes become data loss. A pod is disposable by design, so anything written inside its own filesystem disappears the moment the pod is replaced. A mistake in the storage layers above it (claim, volume, reclaim policy) either destroys real data or leaves a real, billing cloud disk behind after the cluster is gone. This playbook proves each layer separately on a free local cluster first, then proves the whole chain on real cloud infrastructure, and finishes with a teardown order that cannot orphan a disk.

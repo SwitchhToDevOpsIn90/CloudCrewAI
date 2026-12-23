@@ -1,5 +1,7 @@
 # Playbook: Building Docker Images in Jenkins and Pushing to ECR Safely
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Building images in CI normally tempts people to mount the host's Docker socket into Jenkins, which hands whoever controls Jenkins control of the host. Pushing to a registry also needs a credential, and a leaked one with broad rights is costly. The aim is an image that is built and pushed on every commit with no host socket, a credential that can do one thing, and proof at the end that every piece is gone.

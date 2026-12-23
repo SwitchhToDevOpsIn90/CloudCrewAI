@@ -1,5 +1,7 @@
 # Playbook: Read-Only Cloud Waste Audit
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Cloud bills grow from things nobody is looking at: a stopped server whose disk still bills, a leftover bucket, an unattached volume, a snapshot from a finished experiment. A person checking the console region by region misses things, and an audit script that runs with broad credentials is a risk of its own. A good audit has four properties. It can only read. It never crashes or goes silent when one call is denied. It says plainly what it did not measure, because an unknown printed as zero is worse than no answer. And it is tested without touching the account, so it can be trusted before it is run.

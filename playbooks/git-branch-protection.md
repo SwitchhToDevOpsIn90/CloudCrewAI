@@ -1,5 +1,7 @@
 # Playbook: Git Branch Protection and PR Workflow Setup
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A repository where anyone can push directly to main has no gate preventing broken or unreviewed code from reaching the branch everything else depends on. This is fine for solo experimentation, but any real client engagement — even a solo-maintained one — benefits from a structural rule enforced by the platform itself, not merely a convention people are trusted to follow.

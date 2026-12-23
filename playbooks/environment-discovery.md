@@ -1,5 +1,7 @@
 # Playbook: Existing Environment Discovery and Safe Engagement
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Every other playbook in this framework assumes work begins on something new — a fresh Terraform setup, a new Docker image, a server built from this framework's own patterns. Forward Deployed Engineering and many real client engagements are fundamentally different: arriving in an already-existing, unfamiliar environment that someone else built, often undocumented, often with real production data and real users already depending on it. Applying any other playbook's changes before genuinely understanding what already exists risks breaking something whose importance is not yet understood.

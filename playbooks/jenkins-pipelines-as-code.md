@@ -1,5 +1,7 @@
 # Playbook: Jenkins Pipelines as Code (Jenkinsfile, Test Gate, Recovery)
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A pipeline clicked together in a web UI cannot be reviewed, reverted or reproduced. A pipeline defined in Git can. The aim is a build that runs the same checklist on every change, refuses to package code whose tests fail, and can be rebuilt from the repository alone.

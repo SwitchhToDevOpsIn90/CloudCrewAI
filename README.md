@@ -73,7 +73,7 @@ The seven layers (playbooks, role skills, tools, policy hooks, project ledger, i
 - `hooks/`: policy enforcement (layer 4) with tests.
 - `docs/`: vision, ADR (architecture), decision engine, reliability protocol, independent verifier, roadmap.
 - `evals/`: test scenarios, fixtures and every recorded result.
-- `tools/`: secret scan, read-only teardown sweep, project ledger, GitHub Actions workflow auditor, Terraform plan reviewer, Kubernetes manifest checker, cited-commit checker (every commit named in a playbook must exist), coverage-map checker (`docs/coverage.md` must match the playbooks and their evidence labels) and repository self-check. `.github/workflows/ci.yml` runs all tests on every pull request. `templates/`: resource ledger format, verification request and report.
+- `tools/`: secret scan, read-only teardown sweep, project ledger, GitHub Actions workflow auditor, Terraform plan reviewer, Kubernetes manifest checker, cited-commit checker (every commit named in a playbook must exist), coverage-map checker (`docs/coverage.md` must match the playbooks and their evidence labels), freshness checker (every playbook carries evidence-review and docs-checked dates; a weekly workflow flags any older than 180 days) and repository self-check. `.github/workflows/ci.yml` runs all tests on every pull request. `templates/`: resource ledger format, verification request and report.
 - `skills/`: optional Claude Code slash commands.
 
 ## Status and roadmap

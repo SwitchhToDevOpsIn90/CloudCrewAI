@@ -1,5 +1,7 @@
 # Playbook: Container Registry Setup and Cross-Machine Deployment
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A locally-built image only exists on the machine that built it. Getting it to run anywhere else — a teammate's machine, a staging server, production — requires a registry both machines can reach, set up with the same cost and security discipline as everything else in this framework.

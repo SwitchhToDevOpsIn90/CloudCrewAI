@@ -1,5 +1,7 @@
 # Playbook: Architecture Decision Records
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Real engineering decisions between competing approaches (which database, which container orchestrator, which cloud provider) get made under time pressure and are easily forgotten or second-guessed later, especially by someone other than the person who originally decided. A written, structured decision record turns a verbal or in-the-moment choice into something reviewable, defensible, and genuinely useful months later — including to the original decision-maker, who will not remember the exact reasoning by then.

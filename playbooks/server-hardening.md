@@ -1,5 +1,7 @@
 # Playbook: SSH and Server Hardening
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Any server with a public IP is scanned by bots within minutes of going live, constantly probing port 22 for weak passwords or default credentials. Without hardening, a single successful brute-force guess grants full server access.

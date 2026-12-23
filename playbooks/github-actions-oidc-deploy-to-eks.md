@@ -1,5 +1,7 @@
 # Playbook: Deploying from GitHub Actions to EKS with No Stored AWS Keys
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13 · docs checked: not yet
+
 ## WHY
 
 A pipeline that deploys needs AWS access. The usual shortcut is an access key in GitHub Secrets: it works forever, for anyone who finds it, and it is rarely rotated. OpenID Connect (OIDC) replaces it: GitHub vouches for which workflow is running, AWS issues credentials that last about an hour, and the role they belong to can be limited to one repository, one branch or environment, and one namespace. Nothing long-lived is stored. The aim is that a merge to main deploys with no manual steps, the deploying identity can do very little, and everything created for the lesson is removed with proof.

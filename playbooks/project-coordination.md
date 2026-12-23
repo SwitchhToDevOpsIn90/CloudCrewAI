@@ -1,5 +1,7 @@
 # Playbook: Ongoing Project Coordination and Status Reporting
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Client onboarding establishes scope and expectations on day one, but a real engagement runs over weeks or months, during which priorities shift, unexpected technical findings emerge, and clients reasonably want to know what is actually happening without asking. A team that only communicates at the start and the end of an engagement, with silence in between, creates genuine anxiety even when the underlying work is going well — and makes any eventual scope or timeline change feel sudden rather than expected.

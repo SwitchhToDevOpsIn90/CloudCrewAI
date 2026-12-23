@@ -1,5 +1,7 @@
 # Playbook: Set Up Automated Server Monitoring
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Every client with a server needs to know if disk space, CPU, or memory is running critically low, before it causes an outage. Manual checking does not scale and gets forgotten.

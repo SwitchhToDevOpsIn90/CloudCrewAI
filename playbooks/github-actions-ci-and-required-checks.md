@@ -1,5 +1,7 @@
 # Playbook: GitHub Actions CI with Required Checks That Even Admins Cannot Bypass
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13 · docs checked: not yet
+
 ## WHY
 
 A test suite nobody is forced to pass is advice, not a control. Teams get a CI file, see green most days, and then someone merges a red pull request (or an admin "just this once" overrides it). The aim is lint and tests that run on every change, a check that GitHub requires before merge, and proof that a red change cannot get in, including from the repository owner.

@@ -1,5 +1,7 @@
 # Playbook: Setting Up Jenkins Safely (Controller, Agents, Credentials, Access)
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Jenkins 2.580.2 · docs checked: not yet
+
 ## WHY
 
 A CI server holds the keys to everything it builds and deploys: credentials, source code and the ability to run arbitrary commands. A Jenkins installed with defaults and exposed carelessly is a common way systems get compromised. The goal is a working Jenkins whose default posture is closed, with every opening a deliberate, recorded choice.

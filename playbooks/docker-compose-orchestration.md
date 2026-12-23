@@ -1,5 +1,7 @@
 # Playbook: Docker Compose Multi-Service Orchestration
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Real applications are rarely a single container — an app typically needs a database, sometimes a cache, sometimes a message queue, all running together and able to reach each other. Manually starting each container with the correct networking, environment variables, and startup order every time is repetitive and error-prone. Docker Compose defines the entire multi-service setup as one reviewable, version-controlled file.

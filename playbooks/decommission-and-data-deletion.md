@@ -1,5 +1,7 @@
 # Playbook: Decommissioning Cloud Resources and Deleting Data Safely
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Deleting a long-lived client environment is different from tearing down your own demo. The data may be the only copy, the person asking may not have the authority to decide, and the cluster may still be referenced by something that looks unrelated. Deletion is irreversible, so everything that can be checked before it must be checked first, and the approval must name the exact resources.
