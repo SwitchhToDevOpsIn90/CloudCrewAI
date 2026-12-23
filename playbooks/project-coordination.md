@@ -37,3 +37,5 @@ Never expand scope to accommodate a new mid-engagement request without an explic
 ## Reference Implementation
 
 This is a foundational team-operating practice rather than a single traced incident, structured to operate continuously between the client onboarding playbook (engagement start) and eventual project completion, maintaining the same honesty and verification discipline established throughout this framework's other playbooks — applied here to communication and prioritization rather than technical work.
+
+Evidence check: this playbook has not been used on a real client engagement; `docs/coverage.md` lists it as practice. No scenario in `evals/scenarios.md` names it, so it has not even been routed to in a test. Not tested: the steps themselves on live work, and whether a person following them gets a better result than without them.

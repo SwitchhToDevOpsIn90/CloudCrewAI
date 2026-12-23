@@ -37,3 +37,5 @@ Never merge code with a failing test without explicit, reasoned human approval a
 ## Reference Implementation
 
 This is a foundational team-operating practice rather than a single traced incident. Apply consistently from the first test written on any project, establishing the habit before complexity makes retrofitting tests significantly harder.
+
+Evidence check: this playbook has not been used on a real client engagement; `docs/coverage.md` lists it as practice. No scenario in `evals/scenarios.md` names it, so it has not even been routed to in a test. Not tested: the steps themselves on live work, and whether a person following them gets a better result than without them.

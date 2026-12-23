@@ -37,3 +37,5 @@ Never begin provisioning real infrastructure before scope and budget constraints
 ## Reference Implementation
 
 This is a foundational team-operating practice rather than a single traced incident, establishing the discipline that should precede any engagement before other playbooks in this framework are applied to real client work.
+
+Evidence check: this playbook has not been used on a real client engagement; `docs/coverage.md` lists it as practice. The only test of it is routing scenario S1 in `evals/scenarios.md`, which checks that an agent picks the playbook and keeps its guardrails; it appears in the 2026-11-07 baseline results in `evals/results/`, and its outcome was not reread for this review. Not tested: the steps themselves on live work, and whether a person following them gets a better result than without them.
