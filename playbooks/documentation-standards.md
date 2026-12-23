@@ -1,6 +1,6 @@
 # Playbook: Documentation Standards
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (process playbook, read for tool and version claims; none found that documentation could confirm or contradict, and its conventions are this framework's own)
 
 ## WHY
 
