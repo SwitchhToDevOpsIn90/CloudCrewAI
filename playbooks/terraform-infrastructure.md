@@ -1,6 +1,6 @@
 # Playbook: Terraform Infrastructure Provisioning
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: Terraform 1.11 or later · docs checked: 2026-12-23 (search-result excerpts, not full pages)
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Terraform 1.11 or later · docs checked: 2026-12-23 (search-result excerpts, not full pages: HashiCorp S3 backend page and upgrade guide for locking; plan exit codes from a documentation mirror)
 
 ## WHY
 
@@ -32,7 +32,7 @@ Terraform installed. AWS credentials configured with permissions scoped to exact
 
 8. Treat the state file and every saved plan as secrets. State and plan files contain resource attributes in plain text, including initial database passwords and API tokens, and marking a variable `sensitive` only hides it from screen output. `terraform show -json` prints sensitive values in plain text, so the JSON that `tools/review-terraform-plan.py` reads must never be committed, pasted into a chat or kept in CI logs. Encrypt the state bucket, restrict who can read it, and keep `*.tfstate`, `*.tfstate.*` and `*.tfplan` out of version control.
 9. Protect stateful resources (databases, volumes, buckets, keys) with `lifecycle { prevent_destroy = true }`. Terraform then rejects any plan that would destroy them. It does not protect the resource if its block is deleted from the configuration, so a deletion of such a block must be reviewed as a destroy. To stop managing a resource without destroying it, use a `removed` block with `destroy = false`.
-10. Check for drift on a schedule. Run a plan against the live account with no code change; a plan that is not empty means someone changed infrastructure outside Terraform, or a provider changed its defaults. Investigate every difference and never apply it blindly. (`terraform plan -detailed-exitcode` is the usual way to make this machine-checkable; its exact behaviour was not verified in this review.)
+10. Check for drift on a schedule. Run a plan against the live account with no code change; a plan that is not empty means someone changed infrastructure outside Terraform, or a provider changed its defaults. Investigate every difference and never apply it blindly. (`terraform plan -detailed-exitcode` is the usual way to make this machine-checkable: exit 0 means no changes, 1 means an error, 2 means changes are present. Exit 2 is not a failure, but a CI step that stops on any non-zero code will treat it as one, so catch the code explicitly. Not run in this project; the exit codes were read from a mirror of the plan documentation and from CI examples, not from HashiCorp's own page.)
 11. Review AI-generated Terraform as untrusted input. Read it for what it adds beyond the request: wide IAM actions or resources, security groups open to the world, public buckets or databases, disabled encryption, hard-coded credentials, and resource replacement that causes downtime. Run `tools/review-terraform-plan.py` on the plan, and have a person read every destroy, replace and IAM line before apply.
 
 ## Guardrail Check

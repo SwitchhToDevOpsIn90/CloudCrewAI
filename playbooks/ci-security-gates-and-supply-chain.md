@@ -1,6 +1,6 @@
 # Playbook: CI Security Gates and Supply Chain
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (cosign keyless verify flags only, from search-result excerpts; the cosign version was not checked)
 
 ## WHY
 
@@ -28,7 +28,7 @@ A required gate job that treats skipped, cancelled and failed needed jobs as fai
 
 6. Generate a software bill of materials (CycloneDX) on every image scan and keep it as a build artifact (90 days in the lab). It is the answer to "was this library in that build?" when the next vulnerability is announced.
 
-7. Sign the pushed image digest in the deploy job with keyless signing (the job's OIDC token identifies the workflow, so there is no key to store; the job needs `id-token: write`). Run it on a real deploy and verify the signature afterwards; until then, say it is written and untested.
+7. Sign the pushed image digest in the deploy job with keyless signing (the job's OIDC token identifies the workflow, so there is no key to store; the job needs `id-token: write`). Run it on a real deploy and verify the signature afterwards, telling `cosign verify` who you expect the signer to be: for keyless signatures it needs `--certificate-identity` and `--certificate-oidc-issuer` (or their `-regexp` forms), because without them it cannot say who signed (cosign's own reference says one of each must be set; read as an excerpt). Until then, say it is written and untested.
 
 8. Switch on registry tag immutability, then search the repository for every step the rule now breaks. Immutable tags mean a re-run that pushes an existing tag is refused, and a tag that was moved on each deploy can never move again. The push step needs three branches: the tag exists, so skip the push and reuse its digest; the registry reports image-not-found, so push; any other error fails loudly. Test all three with a stub harness before merging. Remove or redesign anything that moved a tag (see jenkins-and-github-actions-one-digest-pipeline.md for a scanner that depended on one), and note other tools that push tags (a Jenkins rebuild of an already-pushed commit is now rejected).
 

@@ -1,6 +1,6 @@
 # Playbook: A Fast, Supply-Chain-Safe CI Pipeline with One Gate
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13.18 · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13.18 · docs checked: 2026-12-23 (Trivy flag names only, from search-result excerpts of the Trivy reference; the Trivy version used in the session was not re-checked)
 
 ## WHY
 
@@ -30,7 +30,7 @@ The CI and required-check setup from github-actions-ci-and-required-checks.md. P
 
 7. Smoke-test the image you just built: load it, run it, request it, check the expected text, and check it runs as the non-root user. Poll with a retry loop rather than a fixed `sleep`, which is flaky on slow runners.
 
-8. Scan the image with Trivy and fail on HIGH and CRITICAL. Fix findings by removing the cause, not by an ignore list. In the session five HIGH findings disappeared by uninstalling `pip` from the runtime image, because the running app never needs it. Know what the gate does not catch: `ignore-unfixed: true` means findings with no available fix do not fail the run, and a scan only runs when someone pushes, so add a scheduled run to catch vulnerabilities published later.
+8. Scan the image with Trivy and fail on HIGH and CRITICAL (`trivy image --severity HIGH,CRITICAL --exit-code 1 IMAGE`; `--exit-code` defaults to 0 in the reference I saw, so a scan that only prints a report never fails the build). Fix findings by removing the cause, not by an ignore list. In the session five HIGH findings disappeared by uninstalling `pip` from the runtime image, because the running app never needs it. Know what the gate does not catch: `ignore-unfixed: true` means findings with no available fix do not fail the run, and a scan only runs when someone pushes, so add a scheduled run to catch vulnerabilities published later.
 
 9. Slim and pin the base image. Use a multi-stage build, a non-root user, and a base reference that carries both the tag and the digest: `python:3.13-alpine@sha256:<digest>`. The digest says which exact bytes; the tag says which stream, and update tools read the tag to decide what an update means. With a bare digest, Dependabot proposed `python:latest` (Debian), which broke `adduser -D` (an Alpine command); the pipeline caught it, the pull request was closed with an explanation, and a tag-plus-digest pin replaced it.
 
