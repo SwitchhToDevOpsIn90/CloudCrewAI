@@ -1,6 +1,6 @@
 # Playbook: Cloud Cost Optimization
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (the Organizations trap and the EKS extended-support timing, from AWS documentation excerpts; the IAM Identity Center claim and the CloudWatch, Lambda and anomaly-detection steps were not re-checked)
 
 ## WHY
 
@@ -36,7 +36,9 @@ AWS Cost Explorer enabled on the account. Read access to billing data and resour
 
 IAM Identity Center: enabling this feature can force an entire account off a Free Tier or credits-based plan immediately, regardless of the feature's own advertised cost — the trap is at the account level, not the feature's line-item price.
 
-Amazon EKS extended version support: a cluster that falls behind on Kubernetes version support automatically jumps from the standard control plane fee to a significantly higher extended-support fee — confirmed as a 6x increase (from roughly $73/month to roughly $438/month as of 2026 — verify current figures before citing) — without any active choice by the account owner, triggered purely by version staleness.
+Amazon EKS extended version support: a cluster that falls behind on Kubernetes version support automatically jumps from the standard control plane fee to a significantly higher extended-support fee — confirmed as a 6x increase (from roughly $73/month to roughly $438/month as of 2026 — verify current figures before citing) — without any active choice by the account owner, triggered purely by version staleness. The Session 49 bill agrees with the order of magnitude: $3.63 of extended support over about 7.3 hours is about $0.50 an hour on top of the $0.10 an hour control-plane fee ($0.73 over the same hours). AWS's version calendar listed Kubernetes 1.34 as past standard support from 2 December 2026; AWS's page does not state the extended-support price, so the dollar figures here come from that bill and from the earlier note, not from AWS's page.
+
+Joining an AWS Organization or setting up a Control Tower landing zone: AWS's Free Tier FAQ says that upgrading to a Paid plan this way makes the Free Tier credits expire immediately. Check for it before connecting a Free-plan account to an organization.
 
 ## Guardrail Check
 
