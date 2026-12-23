@@ -1,6 +1,6 @@
 # Playbook: Building Docker Images in Jenkins and Pushing to ECR Safely
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (the ECR free allowance and the 12-hour login token, from AWS pricing and documentation excerpts; the storage price per GB, tag immutability, the buildx platform flag and the pinned CLI image were not checked)
 
 ## WHY
 
@@ -12,7 +12,7 @@ A pipeline that tests, builds an image on an isolated Docker engine, smoke-tests
 
 ## Prerequisites
 
-Jenkins with agents set up per jenkins-ci-setup-and-security.md and a pipeline in Git per jenkins-pipelines-as-code.md. A cost check first: ECR private storage is free for the first 500 MB a month for new customers during the first year, then about $0.10 per GB-month; pushing is free, downloads to the internet are not. Check Billing credits and the Free Tier page before creating anything and record a cost ceiling.
+Jenkins with agents set up per jenkins-ci-setup-and-security.md and a pipeline in Git per jenkins-pipelines-as-code.md. A cost check first: AWS's ECR pricing page still describes 500 MB a month of free private storage in a new customer's first year, but another AWS page says accounts opened after 15 July 2025 get Free Tier credits instead (see free-tier-verification.md), so do not rely on the 500 MB and read the credit balance in the console. Beyond any allowance, storage is billed per GB-month (the earlier figure of about $0.10 was not rechecked); data transfer in is free, transfer out to the internet is not. Check Billing credits and the Free Tier page before creating anything and record a cost ceiling.
 
 ## Steps
 
@@ -28,7 +28,7 @@ Jenkins with agents set up per jenkins-ci-setup-and-security.md and a pipeline i
 
 6. Use a dedicated IAM user whose policy allows pushing to one repository only, store its key in Jenkins as a credential, and bind it with `withCredentials`. Never put keys in the Jenkinsfile, the Dockerfile or the log. Prove the boundary: the key must be refused for any other repository.
 
-7. Keep the registry login off the agent's normal Docker config. Set `export DOCKER_CONFIG=$(mktemp -d)` and `trap 'rm -rf "$DOCKER_CONFIG"' EXIT` before `docker login`, so the token lands in a throwaway folder deleted when the step ends, pass or fail.
+7. Keep the registry login off the agent's normal Docker config. Set `export DOCKER_CONFIG=$(mktemp -d)` and `trap 'rm -rf "$DOCKER_CONFIG"' EXIT` before `docker login`, so the token lands in a throwaway folder deleted when the step ends, pass or fail. The login token AWS issues is valid for 12 hours, so log in inside the job that pushes rather than reusing an older login.
 
 8. Verify the push by reading the registry, not by trusting the push's exit code: `aws ecr describe-images --repository-name <repo> --image-ids imageTag=<tag>` and print the tag, digest and size.
 

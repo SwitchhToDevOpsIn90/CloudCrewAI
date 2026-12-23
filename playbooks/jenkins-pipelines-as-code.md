@@ -1,6 +1,6 @@
 # Playbook: Jenkins Pipelines as Code (Jenkinsfile, Test Gate, Recovery)
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (declarative options, post conditions and the input directive, from Jenkins documentation excerpts; the declarative linter, fine-grained token scopes and credential handling were not checked)
 
 ## WHY
 
@@ -36,7 +36,7 @@ A working Jenkins with agents and the controller at 0 executors, per jenkins-ci-
 
 10. For a private repository, prove it refuses anonymous access first (`git ls-remote` with no credential must fail). Then create a fine-grained token limited to that one repository with Contents read-only and a short expiry (7 days), store it in Jenkins as a credential with a clear id (for example `github-ro-session40`) and a description of its scope, and reference only the id in the job and the Jenkinsfile. Never paste the token into chat, files or logs. Show the repository is readable through the credential without the value appearing (the log shows the credential id, not the token).
 
-11. Add a human approval gate before anything touches a real environment, using the `input` step with a named approver and a timeout, in its own stage before Deploy. Prove all four paths: the approver says yes and the deploy runs; nobody answers, the timeout aborts and nothing deploys; the approver says no, the build is rejected and Deploy is skipped; a user who is not the approver can neither approve nor reject (permission message). Put the `input` outside an agent block so a waiting build holds no executor. This is the pipeline form of the approval guardrails.
+11. Add a human approval gate before anything touches a real environment, using the `input` step with a named approver and a timeout, in its own stage before Deploy. Prove all four paths: the approver says yes and the deploy runs; nobody answers, the timeout aborts and nothing deploys; the approver says no, the build is rejected and Deploy is skipped; a user who is not the approver can neither approve nor reject (permission message). Test this with an ordinary account: the input step's documentation says Jenkins administrators can respond regardless of the submitter list. Put the `input` outside an agent block so a waiting build holds no executor. This is the pipeline form of the approval guardrails.
 
 12. Lint the Jenkinsfile before committing, using the Jenkins declarative linter (`jenkins-cli declarative-linter` or the HTTP endpoint). Check a good file passes and a deliberately broken one fails with line numbers. It is cheaper than a failed build.
 
