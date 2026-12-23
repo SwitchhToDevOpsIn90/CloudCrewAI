@@ -1,6 +1,6 @@
 # Playbook: Deploying from GitHub Actions to EKS with No Stored AWS Keys
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13 · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13 · docs checked: 2026-12-23 (OIDC trust-policy and permission parts only, from GitHub documentation excerpts; the AWS-side, EKS access-entry and kubectl steps were not checked)
 
 ## WHY
 
@@ -20,7 +20,7 @@ The pipeline from github-actions-secure-ci-pipeline.md, with one required gate j
 
 2. Register the identity provider in IAM: provider URL `https://token.actions.githubusercontent.com`, audience `sts.amazonaws.com`. One per account is enough.
 
-3. Create the deploy role with a trust policy that checks the `sub` claim. That condition decides which GitHub workflows can assume the role, so make it exact: this repository and the `production` environment (`repo:<owner>/<repo>:environment:production`), never a wildcard on the repository or on all branches. Also check `aud`. Give the role only the permissions the deploy needs: push to one ECR repository and describe the cluster. Keep the trust and permission policy files, with the account ID as a placeholder, in the repository's notes so the setup can be rebuilt.
+3. Create the deploy role with a trust policy that checks the `sub` claim. That condition decides which GitHub workflows can assume the role, so make it exact: this repository and the `production` environment (`repo:<owner>/<repo>:environment:production`), never a wildcard on the repository or on all branches. Also check `aud`. Match the format of the `sub` claim your repository actually issues: GitHub's current documentation shows the plain form `repo:OWNER/REPO:...` and a second form that carries immutable owner and repository IDs (`repo:OWNER@ID/REPO@ID:...`), says repositories created after 15 July 2026 or opted in use the second form, and tells you to make the trust policy match. The run behind this playbook used the plain form; for a newer repository, read GitHub's OpenID Connect reference first, because a condition written for the other form would not match. Give the role only the permissions the deploy needs: push to one ECR repository and describe the cluster. Keep the trust and permission policy files, with the account ID as a placeholder, in the repository's notes so the setup can be rebuilt.
 
 4. Keep the account ID out of the code and out of the logs. Store the role ARN and the ECR repository address as environment secrets (on the `production` environment), not as variables: variables are never masked, so a public repository's logs and step headers print them in full. The session first used variables and the account ID appeared in the logs of four public runs. Keep the role's trust and permission policies and the cluster file in the repository with a `${AWS_ACCOUNT_ID}` placeholder (render with `envsubst`), so the setup can be rebuilt from Git without publishing the ID.
 

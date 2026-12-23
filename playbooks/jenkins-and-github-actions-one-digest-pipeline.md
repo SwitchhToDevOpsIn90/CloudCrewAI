@@ -1,6 +1,6 @@
 # Playbook: Two CI Tools, One Image Digest, One Deploy Path
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (IAM Roles Anywhere ingredients only: trust anchor, profile, role, certificate and credential helper, from AWS documentation excerpts; the 15-minute session and certificate-subject conditions were not checked)
 
 ## WHY
 
