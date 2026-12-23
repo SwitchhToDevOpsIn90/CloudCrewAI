@@ -34,4 +34,4 @@ Never conclude "this is definitely free, no action needed" based on a single dat
 
 ## Reference Implementation
 
-See github.com/SwitchhToDevOpsIn90/devops-journey, Session 18 — a real case where Budget showed $8.28 ActualSpend, Cost Explorer showed $0.00 real per-service cost, and the Billing home page confirmed zero actual charges due to $131.58 in remaining free plan credits.
+See github.com/SwitchhToDevOpsIn90/devops-journey, Session 18, which describes a case where Budget showed $8.28 ActualSpend, Cost Explorer showed $0.00 real per-service cost, and the Billing home page confirmed zero actual charges because $131.58 of free plan credits remained. Checked in this review: `session-logs/session18-aws-cost-management.md` records a $5 monthly budget with email alerts, a Cost Explorer total of $0.00 and an opt-in to Cost Optimization Hub and Compute Optimizer, but it does not contain the $8.28 or $131.58 figures, so those two numbers are unverified here. Not seen: the Budget and Cost Explorer disagreement itself, or the "credits cover your free plan costs" wording.
