@@ -1,5 +1,7 @@
 # Playbook: CI Security Gates and Supply Chain
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A pipeline is where code becomes running software, so its weakest gate sets the security of everything it ships. A gate only counts if it meets four tests: it runs on every change, it cannot be skipped, it has been seen to fail on bad input as well as pass on good input, and it leaves evidence. Most pipelines fail the second and third tests quietly: a required check that reports "skipped" passes, and a scanner nobody has ever seen fail may not be scanning anything. This playbook adds the gates one by one, each as its own pull request, and treats the identity underneath the pipeline (who may deploy, who is administrator) as part of the same job.

@@ -1,5 +1,7 @@
 # Playbook: Terraform Infrastructure Provisioning
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Terraform 1.11 or later · docs checked: 2026-12-23 (search-result excerpts, not full pages)
+
 ## WHY
 
 Manually clicking through the AWS console to create resources is slow, error-prone, and leaves no record of exactly what was built or why. Infrastructure as Code makes every resource reproducible, version-controlled, and reviewable before it touches real infrastructure.

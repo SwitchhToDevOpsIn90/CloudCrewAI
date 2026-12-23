@@ -1,5 +1,7 @@
 # Playbook: Free Tier and Cost Verification
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A client on a free tier or credits-based AWS account can see an alarming Budget or Cost Explorer number and panic, assuming real money is being charged, when the actual bill is zero. Conversely, assuming everything is free without checking is how real surprise charges happen. This playbook exists to get a definitive, real answer either way.

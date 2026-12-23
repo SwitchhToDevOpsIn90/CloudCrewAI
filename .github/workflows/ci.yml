@@ -39,6 +39,8 @@ jobs:
           git -C "$RUNNER_TEMP/journey" sparse-checkout set --cone session-logs
           git -C "$RUNNER_TEMP/journey" checkout --quiet main
           python3 tools/check-coverage.py --journey "$RUNNER_TEMP/journey" .
+      - name: Freshness lines present and valid
+        run: python3 tools/check-freshness.py playbooks
       - name: Tool tests
         run: |
           set -e
@@ -52,6 +54,7 @@ jobs:
           bash tools/test_check_k8s_manifest.sh
           bash tools/test_check_references.sh
           bash tools/test_check_coverage.sh
+          bash tools/test_check_freshness.sh
 
   ci-ok:
     if: always()

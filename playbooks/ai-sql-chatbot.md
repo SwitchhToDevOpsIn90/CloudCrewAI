@@ -1,5 +1,7 @@
 # Playbook: AI SQL Chatbot (Natural Language to Database Queries)
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Non-technical stakeholders constantly need answers from a database but cannot write SQL, creating a permanent bottleneck where every question requires an engineer's time. A natural language interface removes that bottleneck entirely, letting anyone ask a plain English question and get a real answer from live data.

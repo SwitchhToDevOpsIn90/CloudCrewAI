@@ -1,5 +1,7 @@
 # Playbook: AWS EKS Cluster Setup, Operations, and Real-Cost Teardown Verification
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Kubernetes 1.34 · docs checked: not yet
+
 ## WHY
 
 EKS carries a fundamentally different cost and risk profile than most resources covered elsewhere in this framework — a control plane fee billed continuously while it exists, worker nodes on top of that, and no free tier. eksctl also creates multiple AWS resource types simultaneously (VPC, IAM roles, CloudFormation stack, the cluster itself), meaning a failed or incomplete attempt can leave several different kinds of orphaned resources behind, not just one. This genuinely warrants more rigorous safety discipline than a simpler single-resource provisioning task.

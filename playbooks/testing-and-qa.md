@@ -1,5 +1,7 @@
 # Playbook: Testing and Quality Assurance
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Code without automated tests is code nobody can safely change. Every future modification becomes a guess about whether it broke something else, verified only by manually clicking through the application again — which does not scale, gets skipped under deadline pressure, and misses regressions a computer would have caught instantly. A real engineering team treats untested code as unfinished code, not optional polish.

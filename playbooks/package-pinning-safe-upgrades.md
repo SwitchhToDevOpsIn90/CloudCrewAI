@@ -1,5 +1,7 @@
 # Playbook: Package Pinning and Safe System Upgrades
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A routine system upgrade can silently replace a package version that a client's application depends on, breaking something that was working perfectly the day before. This is a genuinely common, avoidable incident — the fix is knowing which packages are load-bearing before running a blanket upgrade, not discovering it after something breaks.

@@ -1,5 +1,7 @@
 # Playbook: A Fast, Supply-Chain-Safe CI Pipeline with One Gate
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13.18 · docs checked: not yet
+
 ## WHY
 
 A single "lint and test" job is a start, but it does not test what ships, does not look at the image, trusts floating dependencies and base images, and ties branch protection to job names that break whenever someone renames a job. The aim is a pipeline under five minutes where nothing merges unless every check has passed, what is tested is what is shipped, and updates arrive as reviewable pull requests that the pipeline itself judges.

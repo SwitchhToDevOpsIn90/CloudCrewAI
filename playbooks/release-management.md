@@ -1,5 +1,7 @@
 # Playbook: Release Management and Rollback
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Every deployment has succeeded so far in this framework's real sessions — but a real production system will eventually have a deployment that breaks something, and the difference between a minor incident and a serious one is almost entirely how quickly and safely it can be rolled back. A team that has only ever practiced deploying forward is not actually prepared for production, regardless of how many successful forward deployments it has completed.

@@ -1,5 +1,7 @@
 # Playbook: Kubernetes Core Objects, Self-Healing, and Networking
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A container running via a single, bare Kubernetes Pod behaves like a one-off `docker run` — if it crashes or is deleted, nothing brings it back. This is not how Kubernetes is meant to be used, and it directly contradicts the value proposition of adopting Kubernetes in the first place. The real orchestration value only appears once the correct higher-level objects (Deployment, Service, ConfigMap, Secret) are actually used, wrapping a Pod with the reconciliation behavior that makes Kubernetes genuinely different from manually running containers.

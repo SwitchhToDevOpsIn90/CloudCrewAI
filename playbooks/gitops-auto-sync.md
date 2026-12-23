@@ -1,5 +1,7 @@
 # Playbook: GitOps Auto-Sync
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Manual deployment steps get forgotten or delayed. GitOps eliminates this by making the server check for updates on its own.

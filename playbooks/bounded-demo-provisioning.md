@@ -1,5 +1,7 @@
 # Playbook: Bounded Demo Provisioning and Teardown
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Some real client or portfolio demonstrations genuinely require provisioning an actual cloud resource that has no free tier and real ongoing cost — a Fargate task, a managed database, a load balancer. The value of proving something works on real infrastructure is genuine, but so is the risk of a demo resource being forgotten and quietly accruing cost for days. This playbook exists to get the real proof safely, with the risk bounded to something genuinely negligible.

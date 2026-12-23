@@ -1,5 +1,7 @@
 # Playbook: Helm Chart Packaging, Releases, and Safe Upgrades
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Helm v4.3.1 · docs checked: not yet
+
 ## WHY
 
 An application on Kubernetes is several YAML files (Deployment, Service, and usually more) that must stay in step. Running it in dev, test and prod means several near-identical copies with small differences that are easy to get wrong. Helm packages those files into one versioned unit (a chart), lets per-environment differences live in a values file, and records every install and upgrade as a numbered revision that can be rolled back. The most important thing to understand is what Helm's "deployed" status does and does not mean: it means Kubernetes accepted the YAML, not that the pods are healthy.

@@ -1,5 +1,7 @@
 # Playbook: Two CI Tools, One Image Digest, One Deploy Path
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Real teams rarely run one CI tool. One team builds in Jenkins, another in GitHub Actions, and a third tool scans what runs in production. The danger is not that the tools disagree about syntax. It is that they build two different images of the "same" commit, deploy through two different paths with two sets of cloud keys, or trust each other's word that "the scan passed". Integration means agreeing on who builds, who deploys and what is handed over. The hand-over is the image digest and nothing else, the deployer checks it again instead of trusting the caller, and there is exactly one deploy path with one approval gate and one identity check.

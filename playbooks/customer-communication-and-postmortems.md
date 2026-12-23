@@ -1,5 +1,7 @@
 # Playbook: Customer Communication and Post-Incident Reports
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 During and after an incident, what is said to customers matters as much as what is fixed. Two mistakes are common and costly: stating a cause as fact before it is confirmed, and promising an outcome nobody can guarantee ("this will never happen again"). Both damage trust far more than an honest "we are still investigating". Because every client-facing message already requires human review under the guardrails, this playbook makes the draft good enough to approve quickly.

@@ -1,5 +1,7 @@
 # Playbook: Secrets Incident Response
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 A hardcoded secret being discovered is not a hypothetical risk exercise — it is one of the most common real incidents any cloud engagement will face, and the specific secret type will differ every single time. This playbook exists because the exact fix always varies, but the reasoning process to get there does not.

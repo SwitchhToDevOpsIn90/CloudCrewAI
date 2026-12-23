@@ -1,5 +1,7 @@
 # Playbook: Client Onboarding and Requirements Gathering
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Every playbook in this framework assumes work has already been scoped and understood. Real engagements do not start there — they start with a client who has a business problem, not a pre-written technical specification. Beginning technical work before genuinely understanding the actual need, constraints, and success criteria produces work that may be technically excellent and still wrong for the client, discovered only after significant effort has already been spent.

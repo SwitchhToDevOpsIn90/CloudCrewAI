@@ -1,5 +1,7 @@
 # Playbook: Documentation Standards
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 Undocumented infrastructure and processes exist only in the memory of whoever built them. The moment that person is unavailable, on vacation, or has moved to a different project, everyone else is guessing — re-deriving decisions already made, or worse, making a different decision that conflicts silently with what already exists. Documentation is not a nice-to-have written after the real work; it is part of the real work.

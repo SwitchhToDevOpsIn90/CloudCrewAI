@@ -1,5 +1,7 @@
 # Playbook: Offboarding a Departed Engineer's Cloud Access and Resources
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+
 ## WHY
 
 When someone leaves, their IAM user, access keys and any buckets they created may still be live or in use by systems nobody remembers. Deleting too fast breaks pipelines or destroys the only copy of data; leaving keys active is a security exposure.

@@ -1,5 +1,7 @@
 # Playbook: Docker Containerization
 
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Docker 20.10 · docs checked: not yet
+
 ## WHY
 
 An application that runs perfectly on one machine but fails on another due to different installed versions, missing dependencies, or configuration drift is a genuinely common and expensive problem. Containerizing an application packages it with everything it needs to run identically anywhere.
