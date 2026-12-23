@@ -1,6 +1,6 @@
 # Playbook: Docker Compose Multi-Service Orchestration
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (health-based depends_on, what compose down removes, restart policies, from Docker documentation excerpts; Postgres image behaviour and starting the Docker daemon at boot were not checked)
 
 ## WHY
 
@@ -22,11 +22,11 @@ Individual services already working as standalone containers, per the Docker con
 
 3. For any service that persists data (most commonly a database), define a named volume and mount it to the service's data directory. Without this, every docker compose down destroys all data — a genuinely common, painful mistake for anyone new to Compose.
 
-4. Never rely on depends_on alone to guarantee a dependency is actually ready. depends_on only waits for a container to start, not for the service inside it to be genuinely accepting connections — a database container can report as started while Postgres itself is still initializing. Define a healthcheck on the dependency service using its own readiness-check tool (pg_isready for Postgres is the correct choice, not a generic port check), then use depends_on with condition: service_healthy on the service that needs it, so the app genuinely waits for real readiness, not just container start.
+4. Never rely on depends_on alone to guarantee a dependency is actually ready. depends_on only waits for a container to start, not for the service inside it to be genuinely accepting connections — a database container can report as started while Postgres itself is still initializing. Define a healthcheck on the dependency service using its own readiness-check tool (pg_isready for Postgres is the correct choice, not a generic port check), then use depends_on with condition: service_healthy on the service that needs it, so the app genuinely waits for real readiness, not just container start. This controls startup only: Docker's documentation describes service_healthy as a condition for starting the dependent service, and the optional restart: true setting restarts the dependent service only when Compose itself restarts or updates the dependency, not when the dependency later turns unhealthy on its own.
 
 5. Verify the healthcheck is genuinely working, not just configured, by watching the startup log — Compose will explicitly show the dependency reaching a Healthy state before the dependent service starts, and the first request afterward should succeed without any retry needed. If requests still fail intermittently after this is in place, the healthcheck itself is not correctly detecting true readiness.
 
-6. Prove volume persistence with a real test, not just by confirming the YAML has the right lines: insert real data, run a full docker compose down (not merely stop), bring the stack back up, and confirm the data survived. Configuration that looks correct on paper can still fail in practice; only an actual persistence test confirms it. For a genuinely stronger proof, test survival across an actual host reboot, not merely a container teardown and recreation — a named volume backed by real files on the host disk should survive both, but only a real reboot test proves the stronger claim.
+6. Prove volume persistence with a real test, not just by confirming the YAML has the right lines: insert real data, run a full docker compose down (not merely stop), bring the stack back up, and confirm the data survived. Docker's documentation says down removes the containers and networks but not named volumes; docker compose down -v removes the named volumes as well, so never use -v in a persistence test, and treat it as a deletion in teardown work. Configuration that looks correct on paper can still fail in practice; only an actual persistence test confirms it. For a genuinely stronger proof, test survival across an actual host reboot, not merely a container teardown and recreation — a named volume backed by real files on the host disk should survive both, but only a real reboot test proves the stronger claim.
 
 7. Define an explicit restart policy on any service that must come back automatically after a host reboot or crash — restart: unless-stopped is the correct default for most services, restarting automatically after any reboot while still respecting a deliberate manual stop. Without this, a container will not automatically restart after a host reboot, silently leaving a database or service down until someone notices. Be precise about where this policy lives: in a docker-compose.yml, it is version-controlled and reapplied every time the stack is redeployed. Applied via docker update to a container started with a plain docker run, it is genuine but more fragile — it lives only in that specific running container's metadata and must be manually reapplied if the container is ever removed and recreated.
 
@@ -36,7 +36,7 @@ Individual services already working as standalone containers, per the Docker con
 
 ## Guardrail Check
 
-Never commit a .env file containing real credentials to version control, even temporarily during testing. Never provision a compose stack's dependent services without a named volume for any service that must persist data across restarts. Confirm a service that other services depend on has a genuine, verified-working healthcheck, not just an assumed correct configuration.
+Never run docker compose down -v on a stack whose data matters without a verified backup. Never commit a .env file containing real credentials to version control, even temporarily during testing. Never provision a compose stack's dependent services without a named volume for any service that must persist data across restarts. Confirm a service that other services depend on has a genuine, verified-working healthcheck, not just an assumed correct configuration.
 
 ## Reference Implementation
 
