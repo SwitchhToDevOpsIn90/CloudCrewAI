@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Consistency check for the library itself. Exit 0 = consistent, 1 = problems listed.
-#  - every playbook has a Guardrail Check and a Reference Implementation section
+#  - every playbook has Prerequisites, a Guardrail Check and a Reference Implementation section
 #  - every playbook is routed from AGENT.md
 #  - the playbook count in README.md matches the files
 #  - every skill folder has a SKILL.md and every playbook it names exists
@@ -10,6 +10,7 @@ bad=0; say() { echo "PROBLEM: $*"; bad=$((bad+1)); }
 n=0
 for f in playbooks/*.md; do
   n=$((n+1)); b=$(basename "$f")
+  grep -qi '^#\+ *prerequisites' "$f" || say "$b: no Prerequisites heading"
   grep -qi '^#\+ *guardrail' "$f" || say "$b: no Guardrail Check heading"
   grep -qi '^#\+ *reference implementation' "$f" || say "$b: no Reference Implementation heading"
   grep -q "$b" AGENT.md || say "$b: not routed from AGENT.md"
