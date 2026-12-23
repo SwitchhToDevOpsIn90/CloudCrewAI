@@ -31,6 +31,11 @@ jobs:
         run: bash tools/scan-secrets.sh .
       - name: Workflow audit
         run: python3 tools/check-workflows.py .github/workflows
+      - name: Cited commits exist (public journey repository plus this one)
+        run: |
+          set -e
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/SwitchhToDevOpsIn90/devops-journey.git "$RUNNER_TEMP/journey"
+          python3 tools/check-references.py playbooks "$RUNNER_TEMP/journey" .
       - name: Tool tests
         run: |
           set -e
@@ -42,6 +47,7 @@ jobs:
           bash tools/test_check_repo.sh
           bash tools/test_review_terraform_plan.sh
           bash tools/test_check_k8s_manifest.sh
+          bash tools/test_check_references.sh
 
   ci-ok:
     if: always()
