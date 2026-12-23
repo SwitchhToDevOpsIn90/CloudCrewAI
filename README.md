@@ -84,6 +84,10 @@ Built: layers 1 to 7 (the ledger, layer 5, is v0 and untested in a live session;
 
 MIT, see `LICENSE`. The software is provided as is: playbooks that touch real infrastructure can cause cost or data loss if used without review, so read the guardrails and test on a free local setup first.
 
+## Security
+
+To report a vulnerability or a leaked secret, follow `SECURITY.md`; please do not open a public issue for it.
+
 ## Origin
 
 Built alongside a public 90-session DevOps learning journey by @SwitchToDevOpsIn90. The playbooks cite the exact sessions and commits they come from.
