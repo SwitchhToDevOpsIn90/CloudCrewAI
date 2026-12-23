@@ -1,6 +1,6 @@
 # Playbook: Decommissioning Cloud Resources and Deleting Data Safely
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (Kubernetes reclaim policies and the order of deleting claims and volumes, from Kubernetes documentation excerpts; the AWS-side deletion order, snapshots and the sweep script were not checked)
 
 ## WHY
 
@@ -26,7 +26,7 @@ Read access to the account first, per environment-discovery.md. A human operator
 
 5. Write a deletion manifest naming every resource by exact identifier, with size, tags and last-known use, and mark each as "demo / no real data" or "may hold client data". Send it to the human operator for approval. Pause only the delete steps; keep discovery and preparation going.
 
-6. After approval, delete in order: workloads and scheduled jobs first, then persistent volume claims while the cluster and its storage driver are still running so the disks are removed, then confirm the volumes are gone, then the cluster or stack. Any volume with a Retain policy or a Released status must be handled and approved individually, because it is a real disk that keeps billing.
+6. After approval, delete in order: workloads and scheduled jobs first, then persistent volume claims while the cluster and its storage driver are still running so the disks are removed, then confirm the volumes are gone, then the cluster or stack. Any volume with a Retain policy or a Released status must be handled and approved individually, because it is a real disk that keeps billing. Kubernetes documents that a dynamically provisioned volume inherits its storage class's reclaim policy, which defaults to Delete, and that under Retain a deleted claim leaves the volume in the Released phase with its data intact for manual recovery. Delete the claims, not the volume objects: Kubernetes' own 1.31 notes say that deleting a volume object before its claim could leave the underlying disk behind.
 
 7. Verify with a full sweep, twice: tools/teardown-check.sh for the region and name, then the console pages the CLI does not cover (Volumes and Snapshots). Include load balancers, network interfaces, Elastic IPs, log groups, KMS keys, OIDC providers, registries and DNS records that the sweep may not list.
 
