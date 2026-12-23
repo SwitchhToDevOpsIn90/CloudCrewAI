@@ -1,6 +1,6 @@
 # Playbook: Git Branch Protection and PR Workflow Setup
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (rulesets note only, from a GitHub documentation excerpt; the owner-bypass default is described in an old Enterprise Server page and the current setting names were not re-checked)
 
 ## WHY
 
@@ -20,7 +20,7 @@ Admin access to the GitHub repository. A clear, honest answer to whether this re
 
 2. Open a pull request for the change, even for a solo repository, rather than merging a feature branch directly without one.
 
-3. Enable branch protection on main with, at minimum, "Require a pull request before merging" checked — this alone prevents any direct push to main, the most fundamental protection.
+3. Enable branch protection on main with, at minimum, "Require a pull request before merging" checked — this alone prevents any direct push to main, the most fundamental protection. GitHub also offers rulesets as an alternative to branch protection rules; this playbook was proven with branch protection rules, so check a ruleset's behaviour yourself before relying on one.
 
 4. Determine team size honestly before configuring the approval requirement. For a genuine multi-person team, require at least one approving review from someone other than the PR author, and add real reviewers. For a solo-maintained repository, do not require approval — GitHub enforces at the platform level that PR authors cannot approve their own pull requests, a hard constraint no repo setting can override, meaning a solo maintainer requiring approval would permanently lock themselves out of merging anything.
 

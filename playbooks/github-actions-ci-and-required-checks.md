@@ -1,6 +1,6 @@
 # Playbook: GitHub Actions CI with Required Checks That Even Admins Cannot Bypass
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13 · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Python 3.13 · docs checked: 2026-12-23 (job-name and up-to-date notes only, from GitHub documentation excerpts of several versions; the pinning, permissions and enforce_admins steps were not re-checked)
 
 ## WHY
 
@@ -22,7 +22,7 @@ A repository with a test suite and a linter. Public repositories get standard Gi
 
 3. Pin every third-party action to a full commit SHA with the version as a comment (`uses: actions/checkout@<40-char sha> # v7.0.1`), not `@v4`. A tag can be moved to different code; a SHA cannot. This is the same idea as pinning a Docker base image by digest. Pin tool versions too (`ruff==...`, `pytest==...` in a requirements file) and let the language setup action cache pip.
 
-4. Make the steps order cheap-to-expensive: checkout, set up language, install, lint, test. Name the job with a stable name such as `lint-and-test`; branch protection refers to that exact name.
+4. Make the steps order cheap-to-expensive: checkout, set up language, install, lint, test. Name the job with a stable name such as `lint-and-test`; branch protection refers to that exact name. Keep job names unique across all workflows in the repository: GitHub's documentation warns that the same job name in two workflows can give ambiguous status-check results and block pull requests from merging.
 
 5. Add `workflow_dispatch` so the run can be started by hand while developing.
 
@@ -30,7 +30,7 @@ A repository with a test suite and a linter. Public repositories get standard Gi
 
 7. Prove the test gate: add a deliberately failing test on a branch, push, and confirm lint passes, the test step fails, the run is red, and the pull request cannot be merged ("base branch policy prohibits the merge"). Then revert it as a new commit and confirm the run goes green.
 
-8. Make the check required: branch protection on main with the exact job name as a required status check, pull request required before merge, and Include administrators (`enforce_admins: true`) switched on. Rebuild the rule from the full existing one rather than from scratch so nothing is silently dropped. Without `enforce_admins`, the owner's `gh pr merge --admin` merges a red pull request.
+8. Make the check required: branch protection on main with the exact job name as a required status check, pull request required before merge, and Include administrators (`enforce_admins: true`) switched on. Rebuild the rule from the full existing one rather than from scratch so nothing is silently dropped. Decide on the separate setting that requires the branch to be up to date with main before merging (strict checks): it makes every pull request catch up after any other merge, which means more runs. Without `enforce_admins`, the owner's `gh pr merge --admin` merges a red pull request.
 
 9. Prove the admin cannot bypass it: with the failing change still open, run `gh pr merge --admin` and expect `Required status check "lint-and-test" is failing`. Then revert, wait for green, and merge with the normal command.
 
