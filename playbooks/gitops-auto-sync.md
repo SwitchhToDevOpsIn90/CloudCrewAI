@@ -1,6 +1,6 @@
 # Playbook: GitOps Auto-Sync
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (git pull behaviour, cron environment and overlap locking, GitHub deploy keys, from documentation and guide excerpts; the script was read but not run, and no cron firing was observed)
 
 ## WHY
 
@@ -19,7 +19,7 @@ A Linux host with `git` and `cron`. A clone of the repository at a fixed path, w
 1. Write a sync script comparing local HEAD against origin main.
 2. If different, pull changes and log the result.
 
-3. Schedule via cron every 5 minutes.
+3. Schedule via cron every 5 minutes, using the full path to the script and redirecting its output. Cron runs with a minimal environment (typically `PATH=/usr/bin:/bin`, and no shell profile is read), so a script that works in your shell can fail silently in cron. To stop a slow run overlapping the next one, wrap it in `flock -n <lockfile>`.
 4. Add the log file to .gitignore immediately.
 
 ## Guardrail Check
@@ -28,4 +28,4 @@ This only pulls code, never pushes or deletes automatically. Confirm branch prot
 
 ## Reference Implementation
 
-See devops-journey repo, gitops-sync.sh, Session 15. Read directly in the repository: `gitops-sync.sh` (fetch, compare `HEAD` with `origin/main`, pull only when they differ, log each run with a timestamp) and its commit `0f8fee6` (Session 15). Prerequisites above are taken from that script, not from a session log: there is no Session 15 log in `session-logs/`, and nothing seen in this review shows the cron job firing. Not covered by the script: a failed pull (local changes or a diverged clone) is logged but not alerted on, and the script only updates files; it does not restart or redeploy anything.
+See devops-journey repo, gitops-sync.sh, Session 15. Read directly in the repository: `gitops-sync.sh` (fetch, compare `HEAD` with `origin/main`, pull only when they differ, log each run with a timestamp) and its commit `0f8fee6` (Session 15). Two facts from the documentation bear on it. `git pull` with fast-forward only fails when the local branch has diverged from the remote (current Git documentation lists this as the default; older versions may differ, so pass `--ff-only` explicitly). And a GitHub deploy key is read-only unless "Allow write access" was ticked when it was added, and a write-enabled key can push, so check that the host's key is read-only. The script as written does neither: it calls plain `git pull origin main`, it logs "Sync complete" even when the pull failed, and it has no lock. Prerequisites above are taken from that script, not from a session log: there is no Session 15 log in `session-logs/`, and nothing seen in this review shows the cron job firing. Not covered by the script: a failed pull (local changes or a diverged clone) is logged but not alerted on, and the script only updates files; it does not restart or redeploy anything.
