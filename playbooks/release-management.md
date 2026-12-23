@@ -1,6 +1,6 @@
 # Playbook: Release Management and Rollback
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (process playbook, read for tool and version claims; the only external standard is semantic versioning, which was not rechecked)
 
 ## WHY
 

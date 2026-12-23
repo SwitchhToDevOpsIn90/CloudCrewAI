@@ -1,6 +1,6 @@
 # Playbook: Offboarding a Departed Engineer's Cloud Access and Resources
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (CloudTrail event history limits, from AWS documentation excerpts; the IAM inventory fields, last-used data and Terraform references were not checked)
 
 ## WHY
 
@@ -20,7 +20,7 @@ Read access per environment-discovery.md. A human operator for approvals. The re
 
 2. Inventory the IAM user read-only: console login, MFA devices, access keys with last-used dates, groups, attached and inline policies, signing certificates, SSH keys.
 
-3. Find what the user created. S3 records no creator, so use CloudTrail CreateBucket events, tags and naming, and label each attribution confirmed or inferred. Record versioning, Object Lock, replication, policies and object counts.
+3. Find what the user created. S3 records no creator, so use CloudTrail CreateBucket events, tags and naming, and label each attribution confirmed or inferred. CloudTrail's event history records management events for only the past 90 days, and only in the Region where each event happened; keeping a longer record needs a trail delivering to S3. A bucket created before that window, in a Region you did not search, or in an account with no trail has no recoverable creator, so label it unknown instead of inferring one. Record versioning, Object Lock, replication, policies and object counts.
 
 4. Check dependencies: roles that trust the user, pipelines or apps using its keys (last-used data), and code or Terraform that references the buckets.
 
