@@ -36,6 +36,7 @@ Status values:
 | Cost | Read-only cloud waste audit | read-only-cloud-waste-audit.md | proven | Session 47 (session log) |
 | Cost | Cloud cost optimization | cloud-cost-optimization.md | proven | Session 23; Session 28 (session logs) |
 | Cost | Free tier verification | free-tier-verification.md | proven | Session 18 (session log) |
+| Cost | Free plan end of life and account closure | free-plan-end-of-life.md | guidance | Plan lifecycle facts from AWS documentation; the sequence has not been run |
 | Operations | Bounded demo provisioning | bounded-demo-provisioning.md | proven | Session 30 (session log) |
 | Operations | Decommission and data deletion | decommission-and-data-deletion.md | proven | Session 36 (session log) |
 | Operations | Server monitoring | setup-server-monitoring.md | partial | ServerWatch README and scripts exist; alarm and schedule runs were not seen, no session log |
