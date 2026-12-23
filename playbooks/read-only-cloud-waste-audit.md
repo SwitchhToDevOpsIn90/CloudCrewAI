@@ -1,6 +1,6 @@
 # Playbook: Read-Only Cloud Waste Audit
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: none stated · docs checked: 2026-12-23 (EC2 snapshot owner filtering and boto3 paginators, from AWS and botocore documentation excerpts; botocore Stubber, role assumption through a profile and the price figures were not checked)
 
 ## WHY
 
@@ -20,9 +20,9 @@ An AWS account with an administrator identity that can create IAM roles (the eve
 
 2. Keep the role's policy documents in the repository as JSON with an account-ID placeholder, so the role can be rebuilt. Then compare them with the live role in the console, because a file written from console steps can drift from the real policy. Add the role and its policies to the closure checklist for the account.
 
-3. Choose checks by what bills while idle. The lab used nine: unattached volumes, stopped instances (the disk keeps billing), unassociated Elastic IPs, snapshots owned by the account (`OwnerIds=["self"]`, or the list fills with public snapshots), NAT gateways, load balancers, EKS clusters, RDS instances and S3 buckets. Write down what is not covered (classic load balancers, other services) so it is not mistaken for clean.
+3. Choose checks by what bills while idle. The lab used nine: unattached volumes, stopped instances (the disk keeps billing), unassociated Elastic IPs, snapshots owned by the account (`OwnerIds=["self"]`, or the list fills with public snapshots: with no owner filter, AWS returns every snapshot you have create-volume permission for, public ones included; AWS words `self` two ways, so also compare each result's owner with your account ID before counting it as yours), NAT gateways, load balancers, EKS clusters, RDS instances and S3 buckets. Write down what is not covered (classic load balancers, other services) so it is not mistaken for clean.
 
-4. Write each check as a small function that takes a client and returns a list of plain dictionaries. Use a paginator for every list call, because a plain describe call silently stops at one page. Filter in the API (`Filters=[...]`), not in Python. Create one client per service per region and reuse it. S3 listing is global, so run it once, not once per region.
+4. Write each check as a small function that takes a client and returns a list of plain dictionaries. Use a paginator for every list call, because a plain describe call silently stops at one page. Filter in the API (`Filters=[...]`), not in Python. Create one client per service per region and reuse it. S3 listing is global, so run it once, not once per region, and use the list_buckets paginator, which botocore provides with a continuation token.
 
 5. Turn errors into data. Wrap each check so a `ClientError` becomes `{"check": ..., "error": <code>}` in the report and the other checks still run. One denied permission must never hide eight results. Count errors separately from findings, and show them in the report. Know the limit: only `ClientError` is caught, so a network failure still stops the run.
 
