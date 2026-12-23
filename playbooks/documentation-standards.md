@@ -37,3 +37,5 @@ Never let documentation reference a real secret value, even as a placeholder tha
 ## Reference Implementation
 
 This is a foundational team-operating practice rather than a single traced incident. This framework's own README.md, docs/roadmap.md, and docs/decision-engine.md, plus the templates/client-readme-template.md, are themselves working examples of this playbook's principles applied to CloudCrewAI's own documentation.
+
+Evidence check: this playbook has not been used on a real client engagement; `docs/coverage.md` lists it as practice. No scenario in `evals/scenarios.md` names it, so it has not even been routed to in a test. Not tested: the steps themselves on live work, and whether a person following them gets a better result than without them.

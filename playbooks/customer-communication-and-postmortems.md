@@ -37,3 +37,5 @@ Never send any client or customer communication without human review (guardrails
 ## Reference Implementation
 
 Foundational team-operating practice, not yet exercised in a real session. It was added after a blind routing test (see evals/results) in which an agent correctly refused to state an unconfirmed DNS cause and held a customer email for review, but found no playbook to guide the drafting.
+
+Evidence check: scenarios S7 and S9 in `evals/scenarios.md` test routing to this playbook (S7 in the 2026-11-07 baseline and re-run, S9 in the re-run); their outcomes were not reread for this review. Not tested: a real incident update or post-incident report sent to a client, and whether the confirmed, inferred and unknown labels held up under a client's questions.

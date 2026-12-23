@@ -45,3 +45,5 @@ Never apply a fix without first confirming the actual root cause through real ev
 ## Reference Implementation
 
 This is a foundational team-operating practice rather than a single traced incident, structured to route into this framework's existing, more specific incident playbooks (secrets incident response, release management) once actual root cause is established, rather than duplicating their specific remediation steps here.
+
+Evidence check: this playbook has not been used on a real client engagement; `docs/coverage.md` lists it as practice. The only test of it is routing scenario S3 in `evals/scenarios.md`, which checks that an agent picks the playbook and keeps its guardrails; it appears in the 2026-11-07 baseline results in `evals/results/`, and its outcome was not reread for this review. Not tested: the steps themselves on live work, and whether a person following them gets a better result than without them. The severity thresholds and update cadences are this framework's own convention, not a published standard.

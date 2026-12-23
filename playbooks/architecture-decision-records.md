@@ -37,3 +37,5 @@ Never write an ADR that only justifies a decision already made without genuinely
 ## Reference Implementation
 
 See github.com/SwitchhToDevOpsIn90/devops-journey, Session 28 — a real architecture decision record (docs/adr-001-ecs-vs-eks.md) comparing Amazon ECS and EKS across complexity, cost, and ecosystem, using freshly verified current pricing rather than assumed figures, concluding ECS with Fargate for a specific small application while explicitly noting this was a project-specific decision and did not represent skipping Kubernetes, which remained fully planned later in the curriculum for its genuine industry relevance — directly demonstrating Step 6 of this playbook.
+
+Evidence check: I read `session-logs/session28-ecs-vs-eks.md` and confirmed the record `docs/adr-001-ecs-vs-eks.md` exists in devops-journey (25 lines); the log is the session's own summary. Not seen: a second record, a record being superseded or reversed, or another person reviewing one. The prices quoted in that record are from 2026 and were not rechecked here.
