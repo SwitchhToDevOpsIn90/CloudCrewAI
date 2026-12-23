@@ -35,3 +35,5 @@ The read-only database user is non-negotiable and must exist before this chatbot
 ## Reference Implementation
 
 This is a genuinely novel build, not based on an existing Zero to Hero series. Reference OpenAI or Anthropic's official documentation for structured tool use / function calling patterns, and PostgreSQL or MySQL's official documentation for creating a properly scoped read-only role.
+
+Not yet proven in this project: guidance only. No chatbot build, read-only role or query validator is recorded in devops-journey, and none of the steps above has been run here. The read-only role, the SELECT check, the timeout and row limit, and the adversarial tests are design requirements, not results. Record a real build, with the refused destructive attempt, before calling this proven.

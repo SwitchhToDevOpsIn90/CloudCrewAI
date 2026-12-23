@@ -35,3 +35,5 @@ A plan showing any destroy action on a resource not being intentionally replaced
 ## Reference Implementation
 
 See github.com/iam-veeramalla/terraform-zero-to-hero for foundational patterns. Client-specific implementations should follow this same file structure: providers, variables, main resources, outputs.
+
+Not yet proven in this project: guidance only. No Terraform configuration or state file is in the devops-journey repository (a search for `.tf` files found none), the reference above is a third-party course repository, and the plan reviewer in `tools/` was tested on generated plans only (15 of 15), not on a real plan. Treat the steps as good practice until a real plan and apply are recorded here.
