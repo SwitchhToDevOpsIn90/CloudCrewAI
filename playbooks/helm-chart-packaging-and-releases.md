@@ -1,6 +1,6 @@
 # Playbook: Helm Chart Packaging, Releases, and Safe Upgrades
 
-**Freshness:** evidence reviewed 2026-12-23 · versions stated: Helm v4.3.1 · docs checked: not yet
+**Freshness:** evidence reviewed 2026-12-23 · versions stated: Helm v4.3.1 · docs checked: 2026-12-23 (Helm 3 support end date only, from a search-result excerpt; flag names were not re-checked)
 
 ## WHY
 
@@ -16,7 +16,7 @@ Helm installed, and its version checked before copying any command (see step 1).
 
 ## Steps
 
-1. Check the Helm version first: `helm version --short`. Flag names changed between major versions. Helm 4 renamed `--atomic` to `--rollback-on-failure`. Tutorials written for Helm 3 will use the old name, so confirm the flag with `helm upgrade --help` rather than copying it.
+1. Check the Helm version first: `helm version --short`. Flag names changed between major versions. Helm 4 renamed `--atomic` to `--rollback-on-failure`. Tutorials written for Helm 3 will use the old name, so confirm the flag with `helm upgrade --help` rather than copying it. Helm 3 is no longer a safe default: the Helm 4 announcement lists security fixes for Helm 3 only until 11 November 2026 (seen as a search-result excerpt on 23 December 2026, not the full post), so use Helm 4 for anything new.
 
 2. Scaffold a chart with `helm create <name>`. This produces a working starter chart, not a finished one: the default image is nginx, the app version in Chart.yaml is a leftover placeholder, and it ships optional templates (ingress, HPA, HTTPRoute) that are disabled by default. Treat it as a skeleton. A real chart sets its own app version, and any resource not in the templates (for example a ConfigMap) is not packaged until you write that template.
 
